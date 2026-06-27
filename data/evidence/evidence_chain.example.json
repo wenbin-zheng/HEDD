@@ -1,0 +1,30 @@
+[
+  {
+    "sample_id": "xxx",
+    "transient_emotion_snapshots": [
+      {
+        "emotion_category": "sadness",
+        "polarity": "negative",
+        "intensity": "moderate",
+        "triggering_context": "family issue",
+        "evidence_segment": "original text span",
+        "confidence": "medium"
+      }
+    ],
+    "stable_depressive_traits": [
+      {
+        "trait_type": "emotion internalization",
+        "persistence": "moderate",
+        "cross_context_consistency": "appears across multiple responses",
+        "supporting_snapshots": ["s1"],
+        "confidence": "medium"
+      }
+    ],
+    "evidence_based_reasoning": {
+      "supporting_evidence": "evidence supporting depression risk",
+      "counter_evidence": "evidence against depression risk",
+      "uncertainty": "uncertainty description",
+      "mechanistic_summary": "emotion-cognition-behavior pathway"
+    }
+  }
+]

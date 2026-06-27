@@ -1,0 +1,26 @@
+LICENSE AND REDISTRIBUTION NOTICE
+
+This repository contains modified portions derived from:
+
+  Reading Between the Frames: Multi-Modal Depression Detection in Videos
+  from Non-Verbal Cues
+  https://github.com/cosmaadrian/multimodal-depression-from-video
+
+The upstream repository states that its work is licensed under the Creative
+Commons Attribution-NonCommercial-NoDerivatives 4.0 International license:
+
+  https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+The NoDerivatives term may restrict public distribution of a modified version
+of that material. This file does not relicense the upstream code and does not
+grant rights that the current repository owner does not possess.
+
+Before making this modified repository public, obtain permission from the
+upstream copyright holders or replace the inherited implementation with code
+whose license permits modification and redistribution. Retain attribution and
+all notices required by the upstream license.
+
+Newly authored material in this repository is not assigned a separate open
+source license by this notice. All rights are reserved unless and until the
+copyright holder publishes a compatible license after resolving the upstream
+licensing requirements.

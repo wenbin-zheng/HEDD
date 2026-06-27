@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hierarchical evidence chain",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["sample_id", "transient_emotion_snapshots", "stable_depressive_traits", "evidence_based_reasoning"],
+    "properties": {
+      "sample_id": {"type": "string"},
+      "transient_emotion_snapshots": {"type": "array"},
+      "stable_depressive_traits": {"type": "array"},
+      "evidence_based_reasoning": {"type": "object"}
+    }
+  }
+}

@@ -1,0 +1,99 @@
+dataset: d-vlog
+accumulation_steps: 1
+
+run_id: 1
+seed: -1
+
+save_model: 1
+
+#target: classification
+target: regression
+
+log_every: 5
+epochs: 200
+eval_every: 1
+batch_size: 8
+learning_rate: 0.0001
+optimizer: AdamW
+
+dataset_name: E-DAIC
+task_type: regression
+modalities_setting: ATV
+use_modality_mask: True
+
+text_emotion_dim: 512
+audio_video_encoder_dim: 256
+hidden_dim: 512
+evidence_dim: 512
+prediction_dim: 512
+
+multimodal_transformer_layers: 2
+cross_modal_attention_heads: 8
+dropout: 0.1
+
+use_hierarchical_evidence: True
+use_tes: True
+use_sdt: True
+use_ebr: True
+use_pair_cm: True
+use_mmt: True
+use_hem: True
+
+llm_g1: GPT-4o
+llm_g2: GPT-4o
+llm_g3: Qwen3-Max
+
+evidence_json_path: ./data/evidence/evidence_chain.json
+bert_model_name_or_path: models/pretrained/bert-base-uncased
+require_real_bert: False
+use_raw_text_bert: True
+use_raw_feature_shortcut: False
+daic_text_seq_len: 256
+eatd_root: E:/yechao/EATD-Corpus
+eatd_sds_index_threshold: 53.0
+eatd_use_weighted_sampler: True
+classification_threshold: 0.5
+
+n_temporal_windows: 1
+seconds_per_window: 9
+presence_threshold: 0.50
+
+use_modalities: [audio_embeddings, face_embeddings, face_landmarks, body_landmarks, hand_landmarks, gaze_features, blinking_features]
+
+model_checkpoint:
+#  monitor_quantity: TemporalEvaluator_f1
+  monitor_quantity: TemporalEvaluator_mae
+  direction: up
+
+evaluators:
+  - name: temporal_evaluator
+    args:
+      dataset: d-vlog-eval
+      kind: validation
+
+heads:
+  - kind: classification
+    name: depression
+    args:
+      num_classes: 2
+      score_range: 25
+
+losses:
+  - kind: xe
+    name: depression
+    target_head: depression
+    args:
+      num_classes: 2
+      score_range: 25
+
+scheduler: "cyclelr"
+scheduler_args:
+  start_epoch: 0
+  end_epoch: 200
+  max_lr:  0.0001
+  mode: triangular
+  step_size_up: 24
+  step_size_down: 24
+
+bifg:
+  avg_pool_len: 256

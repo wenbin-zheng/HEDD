@@ -1,0 +1,13 @@
+reading-between-the-frames:
+  d-vlog:
+  d-vlog-original:
+  daic-woz: "E:/yechao/DAIC-WOZ"
+  e-daic-woz: "/mnt/zetadata/yangyujie/workspace/depression/data/EDaic_Woz"
+  eatd: "E:/yechao/EATD-Corpus"
+  num_workers: 0
+
+huangsir_win:
+  daic-woz: "E:/yechao/DAIC-WOZ"
+  e-daic-woz: "E:/yechao/DAIC/data/E-DAIC-WOZ"
+  eatd: "E:/yechao/EATD-Corpus"
+  num_workers: 0
